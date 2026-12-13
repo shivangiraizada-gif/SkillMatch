@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIH Recruitment Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="auth-screen" class="screen active">
+    <div class="card auth-card">
+      <h2>Welcome to SkillMatch</h2>
+      <p>Select your portal to continue</p>
+      
+      <div class="role-selector">
+        <button class="role-btn active" onclick="selectRole('student')">Student</button>
+        <button class="role-btn" onclick="selectRole('company')">Company</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="enter@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn primary-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <header id="main-nav" class="hidden">
+    <div class="logo">SkillMatch SIH</div>
+    <div class="nav-links">
+      <span id="user-display"></span>
+      <button class="btn secondary-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div id="student-dashboard" class="screen">
+    <div class="container grid-container">
+      <div class="card">
+        <h3>Student Profile</h3>
+        <p><strong>Name:</strong> Alex Johnson</p>
+        <p><strong>College:</strong> ABC Institute of Tech</p>
+        <p><strong>Course:</strong> B.Tech - Computer Science</p>
+        <p><strong>Year:</strong> 3rd Year</p>
+        <p><strong>Interests:</strong> Full Stack, AI/ML, Cloud</p>
+        <p><strong>Resume:</strong> <a href="#">Alex_Resume.pdf</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Apply to Companies</h3>
+        <div class="form-group">
+          <label>Select Preferred Company:</label>
+          <select id="company-select">
+            <option>TechCorp Solutions (Req: Python, React)</option>
+            <option>DataViz Inc (Req: SQL, Tableau, Python)</option>
+            <option>CloudScale Systems (Req: Docker, AWS, Go)</option>
+          </select>
+        </div>
+        <button class="btn primary-btn" onclick="applyToCompany()">Submit Application</button>
+      </div>
+    </div>
+
+    <div class="container section">
+      <div class="card banner-card">
+        <div>
+          <h3>Skill Assessment Center</h3>
+          <p>Take our standardized test to view skill analytics and compatibility matches.</p>
+        </div>
+        <button class="btn primary-btn" onclick="showScreen('student-test')">Take Test</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="student-test" class="screen">
+    <div class="container">
+      <button class="btn secondary-btn back-btn" onclick="showScreen('student-dashboard')">← Back to Dashboard</button>
+      
+      <div id="test-quiz" class="card">
+        <h3>Skill Assessment Test</h3>
+        <p class="subtitle">Problem Solving & Technical Foundations</p>
+        
+        <div class="question">
+          <p><strong>Q1. What is the time complexity of searching in a balanced Binary Search Tree?</strong></p>
+          <label><input type="radio" name="q1" value="0"> O(n)</label><br>
+          <label><input type="radio" name="q1" value="1"> O(log n)</label><br>
+          <label><input type="radio" name="q1" value="0"> O(1)</label>
+        </div>
+
+        <div class="question">
+          <p><strong>Q2. Which data structure works on a LIFO (Last In First Out) basis?</strong></p>
+          <label><input type="radio" name="q2" value="1"> Stack</label><br>
+          <label><input type="radio" name="q2" value="0"> Queue</label><br>
+          <label><input type="radio" name="q2" value="0"> Array</label>
+        </div>
+
+        <button class="btn primary-btn" onclick="submitTest()">Submit & View Analytics</button>
+      </div>
+
+      <div id="test-analytics" class="card hidden">
+        <h3>Test Analytics & Compatibility Breakdown</h3>
+        <div class="score-badge">Score: <span id="test-score">0</span> / 2</div>
+        
+        <div class="analytics-grid">
+          <div>
+            <h4>Skill Match Analysis</h4>
+            <ul>
+              <li><strong>Problem Solving:</strong> Strong</li>
+              <li><strong>Data Structures:</strong> Proficient</li>
+              <li><strong>System Design:</strong> Beginner (Needs Improvement)</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Recommended Career Path</h4>
+            <p>Based on your performance, you show high aptitude for <strong>Backend Engineering</strong> and <strong>Systems Architecture</strong>.</p>
+          </div>
+        </div>
+
+        <h4>Company Compatibility Ratings</h4>
+        <div class="compatibility-list">
+          <div class="comp-item"><span>TechCorp Solutions</span><span class="badge high">85% Match</span></div>
+          <div class="comp-item"><span>DataViz Inc</span><span class="badge medium">65% Match</span></div>
+          <div class="comp-item"><span>CloudScale Systems</span><span class="badge high">90% Match</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="company-dashboard" class="screen">
+    <div class="container grid-container">
+      <div class="card">
+        <h3>Post Job Requirements</h3>
+        <form onsubmit="saveRequirement(event)">
+          <div class="form-group">
+            <label>Job Title</label>
+            <input type="text" id="job-title" placeholder="e.g. Software Engineer" required>
+          </div>
+          <div class="form-group">
+            <label>Required Skills (Comma separated)</label>
+            <input type="text" id="job-skills" placeholder="e.g. Python, React, SQL" required>
+          </div>
+          <button type="submit" class="btn primary-btn">Update Requirements</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Filter Candidates</h3>
+        <div class="form-group">
+          <label>Filter by Keyword/Skill</label>
+          <input type="text" id="resume-filter" onkeyup="filterCandidates()" placeholder="Type a skill (e.g. React, Python)...">
+        </div>
+      </div>
+    </div>
+
+    <div class="container section">
+      <div class="card">
+        <h3>Applied Candidates</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>College & Course</th>
+              <th>Test Score</th>
+              <th>Skills</th>
+              <th>Contact Info</th>
+              <th>Resume</th>
+            </tr>
+          </thead>
+          <tbody id="applicant-list">
+            <tr class="applicant-row">
+              <td>Alex Johnson</td>
+              <td>ABC Tech (B.Tech)</td>
+              <td>85%</td>
+              <td><span class="tag">Python</span> <span class="tag">React</span></td>
+              <td>alex@email.com | +1 234 567 890</td>
+              <td><a href="#">View PDF</a></td>
+            </tr>
+            <tr class="applicant-row">
+              <td>Sara Smith</td>
+              <td>XYZ University (M.Tech)</td>
+              <td>92%</td>
+              <td><span class="tag">Java</span> <span class="tag">SQL</span></td>
+              <td>sara@email.com | +1 987 654 321</td>
+              <td><a href="#">View PDF</a></td>
+            </tr>
+            <tr class="applicant-row">
+              <td>Michael Brown</td>
+              <td>State College (B.Sc)</td>
+              <td>70%</td>
+              <td><span class="tag">Python</span> <span class="tag">Django</span></td>
+              <td>michael@email.com | +1 555 123 456</td>
+              <td><a href="#">View PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
